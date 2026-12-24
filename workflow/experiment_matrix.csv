@@ -1,0 +1,19 @@
+﻿phase,run_tag,description,beta,true_noise_rate,assumed_noise_rate,loss,status,log,eval
+main,sft,"GPT-2 SFT, 1 epoch",,,,,completed,,results/sft_eval.json
+main,dpo_b005,DPO beta=0.05,0.05,,,dpo,completed,results/dpo_b005.log,results/dpo_b005_eval.json
+main,dpo_b01,DPO beta=0.1,0.1,,,dpo,completed,results/dpo_b01.log,results/dpo_b01_eval.json
+main,dpo_b05,DPO beta=0.5,0.5,,,dpo,completed,results/dpo_b05.log,results/dpo_b05_eval.json
+main,dpo_b1,DPO beta=1.0,1.0,,,dpo,completed,results/dpo_b1.log,results/dpo_b1_eval.json
+main,dpo_b5,DPO beta=5.0,5.0,,,dpo,completed,results/dpo_b5.log,results/dpo_b5_eval.json
+main,preferred_ft,Preferred-FT baseline,,,,,completed,results/preferred_ft.log,results/preferred_ft_eval.json
+noise,noise_dpo_eta010,DPO with 10% symmetric label flips,0.1,0.1,,dpo,completed,results/noise_dpo_eta010.log,results/noise_dpo_eta010_eval.json
+noise,noise_na_eta010,NA-DPO oracle eta=0.1,0.1,0.1,0.1,noiseaware,completed,results/noise_na_eta010.log,results/noise_na_eta010_eval.json
+noise,noise_dpo_eta020,DPO with 20% symmetric label flips,0.1,0.2,,dpo,completed,results/noise_dpo_eta020.log,results/noise_dpo_eta020_eval.json
+noise,noise_na_eta020,NA-DPO oracle eta=0.2,0.1,0.2,0.2,noiseaware,completed,results/noise_na_eta020.log,results/noise_na_eta020_eval.json
+noise,noise_dpo_eta030,DPO with 30% symmetric label flips,0.1,0.3,,dpo,completed,results/noise_dpo_eta030.log,results/noise_dpo_eta030_eval.json
+noise,noise_na_eta030,NA-DPO oracle eta=0.3,0.1,0.3,0.3,noiseaware,completed,results/noise_na_eta030.log,results/noise_na_eta030_eval.json
+noise,noise_na_eta000,NA-DPO eta=0 sanity check,0.1,0.0,0.0,noiseaware,completed,results/noise_na_eta000.log,results/noise_na_eta000_eval.json
+calibration,noise_dpo_eta020,DPO candidate (assumed eta=0) for true eta=0.2,0.1,0.2,0.0,dpo,completed,results/noise_dpo_eta020.log,results/noise_dpo_eta020_eval.json
+calibration,calib_true020_hat010,NA-DPO candidate assumed eta=0.1 for true eta=0.2,0.1,0.2,0.1,noiseaware,completed,results/calib_true020_hat010.log,results/calib_true020_hat010_eval.json
+calibration,noise_na_eta020,NA-DPO candidate assumed eta=0.2 for true eta=0.2,0.1,0.2,0.2,noiseaware,completed,results/noise_na_eta020.log,results/noise_na_eta020_eval.json
+calibration,noise_ls_eta020,Label-smoothing DPO control (not run; code supports),0.1,0.2,0.2,label_smoothing,not run,,
